@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>For My Sweet Little Baby Girl 💖</title>
+<style>
+.loading-screen{
+  position:fixed; inset:0; z-index:999; background:#12040c;
+  display:flex; justify-content:center; align-items:center; flex-direction:column;
+  transition:opacity 1s ease;
+}
+.loading-screen.hidden{opacity:0;pointer-events:none;}
+.loader-heart{font-size:5rem;animation:pulse 1.2s infinite;}
+.loading-text{margin-top:20px;font-size:1.2rem;letter-spacing:2px;color:white;}
+.loading-bar{
+  width:280px;height:10px;border-radius:999px;
+  background:rgba(255,255,255,0.1);overflow:hidden;margin-top:25px;
+}
+.loading-progress{height:100%;width:0%;background:white;animation:load 3s forwards;}
+@keyframes load{to{width:100%;}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#050505;color:#f8bbd0;overflow:hidden}
+.page{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:20px}
+.hidden{display:none}
+.card{max-width:900px;width:90%;background:rgba(20,20,20,.75);backdrop-filter:blur(18px);border:1px solid rgba(255,192,203,.15);padding:40px;border-radius:30px;text-align:center}
+.btn{padding:14px 28px;border:none;border-radius:999px;cursor:pointer;margin:8px;background:#c2185b;color:#fff}
+.countdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.box{background:rgba(255,255,255,.08);padding:15px;border-radius:20px;min-width:90px}
+.num{font-size:2rem;font-weight:bold}
+#photoViewer img{max-width:85vw;max-height:60vh;border-radius:20px;transition:.6s ease;box-shadow:0 0 30px rgba(255,255,255,.15);cursor:pointer}
+#counter{font-size:1.3rem;margin-bottom:20px}
+#caption{max-width:800px;margin:25px auto 0;font-size:1.35rem;line-height:1.8;min-height:120px}
+
+.back-btn{
+  width:55px;height:55px;border:none;border-radius:50%;
+  cursor:pointer;font-size:1.4rem;background:#c2185b;color:white;
+  margin-top:20px;
+}
+.back-btn:disabled{opacity:.4;cursor:not-allowed;}
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loader-heart">💖</div>
+  <div class="loading-text">TRANSFERRING OWNERSHIP...</div>
+  <div class="loading-bar"><div class="loading-progress"></div></div>
+</div>
+
+<div class="page" id="main">
+<div class="card">
+<h1>OWNERSHIP AGREEMENT</h1>
+<p>Will you, my dear Hiru/Shorty voluntarily hand over ownership of ur butt until further notice(forever) and agree to be adored, spoiled, kissed and loved by Nuji/Yapper(a.k.a. ur wonderful hubby).</p>
+
+<div class="countdown">
+<div class="box"><div class="num" id="d">00</div>Days</div>
+<div class="box"><div class="num" id="h">00</div>Hours</div>
+<div class="box"><div class="num" id="m">00</div>Minutes</div>
+<div class="box"><div class="num" id="s">00</div>Seconds</div>
+</div>
+
+<button class="btn" onclick="show('passwordPage')">YES 💖</button>
+<button class="btn" onclick="show('wrongAnswerPage')">NO 😒</button>
+</div>
+</div>
+
+<div class="page hidden" id="wrongAnswerPage">
+<div class="card">
+<h1>WOAH WOAHHH NUH UHHH</h1>
+<p style="font-size:1.4rem;margin:25px 0;line-height:1.8">
+ THATS THE WRONG ANSWER, TRY AGAINN MY IDIOT 😒
+</p>
+<button class="btn" onclick="show('main')">Try Again 💕</button>
+</div>
+</div>
+
+<div class="page hidden" id="passwordPage">
+<div class="card">
+<h2>Birthday Security Check</h2>
+<p>This birthday surprise contains heavily classified and confidential data, and is heavily protected. Enter the Password to gain access. (You shall be permenantly locked out after 8 failed attempts.)</p>
+<p>Hint: U alrdy know who you are</p><br>
+<input id="passwordInput" type="password" placeholder="Enter password..." style="padding:12px;width:280px">
+<br><br>
+<button class="btn" onclick="checkPassword()">Unlock 🩷</button>
+<p id="passwordMessage"></p>
+</div>
+</div>
+
+<div class="page hidden" id="letterPage">
+<div class="card">
+<h2>For My Birthday Girl</h2>
+<p id="letter" style="white-space:pre-line;line-height:1.8"></p>
+<br>
+<button class="btn" onclick="startGallery()">Press hereee babaa 🩷🩷</button>
+</div>
+</div>
+
+<div class="page hidden" id="galleryPage">
+<div class="card" id="photoViewer">
+<div id="counter">1 / 60</div>
+<img id="photo" src="instant 1.jpg" onclick="nextPhoto()">
+<div id="caption"></div>
+
+<button class="back-btn" onclick="prevPhoto()">←</button>
+
+</div>
+</div>
+
+<div class="page hidden" id="finalPage" style="background:black;">
+<div style="font-size:2rem">thank you for everything hiru</div>
+</div>
+
+<script>
+const targetDate=new Date("2026-06-14T00:00:00");
+
+const captions=[
+
+"replace with caption 1",
+  "replace with caption 2",
+  "replace with caption 3",
+  "replace with caption 4",
+  "replace with caption 5",
+  "replace with caption 6",
+  "replace with caption 7",
+  "replace with caption 8",
+  "replace with caption 9",
+  "replace with caption 10",
+  "replace with caption 11",
+  "replace with caption 12",
+  "replace with caption 13",
+  "replace with caption 14",
+  "replace with caption 15",
+  "replace with caption 16",
+  "replace with caption 17",
+  "replace with caption 18",
+  "replace with caption 19",
+  "replace with caption 20",
+  "replace with caption 21",
+  "replace with caption 22",
+  "replace with caption 23",
+  "replace with caption 24",
+  "replace with caption 25",
+  "replace with caption 26",
+  "replace with caption 27",
+  "replace with caption 28",
+  "replace with caption 29",
+  "replace with caption 30",
+  "replace with caption 31",
+  "replace with caption 32",
+  "replace with caption 33",
+  "replace with caption 34",
+  "replace with caption 35",
+  "replace with caption 36",
+  "replace with caption 37",
+  "replace with caption 38",
+  "replace with caption 39",
+  "replace with caption 40",
+  "replace with caption 41",
+  "replace with caption 42",
+  "replace with caption 43",
+  "replace with caption 44",
+  "replace with caption 45",
+  "replace with caption 46",
+  "replace with caption 47",
+  "replace with caption 48",
+  "replace with caption 49",
+  "replace with caption 50",
+  "replace with caption 51",
+  "replace with caption 52",
+  "replace with caption 53",
+  "replace with caption 54",
+  "replace with caption 55",
+  "replace with caption 56",
+  "replace with caption 57",
+  "replace with caption 58",
+  "replace with caption 59",
+  "replace with caption 60"
+];
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+setInterval(()=>{
+let diff=Math.max(0,targetDate-new Date());
+document.getElementById("d").textContent=Math.floor(diff/86400000);
+document.getElementById("h").textContent=Math.floor(diff/3600000)%24;
+document.getElementById("m").textContent=Math.floor(diff/60000)%60;
+document.getElementById("s").textContent=Math.floor(diff/1000)%60;
+},1000);
+
+function checkPassword(){
+if(passwordInput.value.trim().toLowerCase()==="imdabirthdaygirl"){
+show('letterPage');
+typeLetter();
+}else{
+passwordMessage.innerHTML="❌ Wrong babaa 😭💕<br>Try again... you literally are the hint.";
+}
+}
+
+const letterText=`Happy birthday babyyy 💖
+
+Edit this message however you want.
+
+I love you.`;
+
+function typeLetter(){
+let i=0; letter.innerHTML="";
+(function t(){ if(i<letterText.length){ letter.innerHTML+=letterText[i++]; setTimeout(t,25); } })();
+}
+
+let current=1;
+
+function startGallery(){
+show('galleryPage');
+loadPhoto();
+}
+
+function loadPhoto(){
+photo.style.opacity=0;
+setTimeout(()=>{
+photo.src=`instant ${current}.jpg`;
+counter.textContent=`${current} / 60`;
+photo.style.opacity=1;
+
+if(captions[current-1]){
+typeCaption(captions[current-1]);
+}
+
+const prevBtn=document.querySelector(".back-btn");
+if(prevBtn){
+prevBtn.disabled=current===1;
+}
+},300);
+}
+
+function typeCaption(text){
+caption.innerHTML="";
+let i=0;
+(function t(){ if(i<text.length){ caption.innerHTML+=text[i++]; setTimeout(t,18); } })();
+}
+
+function prevPhoto(){
+if(current>1){
+current--;
+loadPhoto();
+}
+}
+
+function nextPhoto(){
+if(current>=60){
+show('finalPage');
+return;
+}
+current++;
+loadPhoto();
+}
+
+window.addEventListener("load",()=>{
+setTimeout(()=>{
+document.getElementById("loadingScreen").classList.add("hidden");
+},3000);
+});
+</script>
+</body>
+</html>
